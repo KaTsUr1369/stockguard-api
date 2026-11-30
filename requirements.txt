@@ -1,0 +1,7 @@
+fastapi
+httpx
+pydantic>=2
+pytest
+pytest-cov
+flake8
+radon
