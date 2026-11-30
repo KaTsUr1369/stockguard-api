@@ -44,6 +44,13 @@ def obter_produto(produto_id: int):
     return buscar_ou_404(produto_id)
 
 
+@app.post("/produtos/{produto_id}/entrada")
+def entrada_estoque(produto_id: int, mov: Movimentacao):
+    produto = buscar_ou_404(produto_id)
+    produto["saldo"] += mov.quantidade
+    return produto
+
+
 @app.post("/produtos/{produto_id}/baixa")
 def baixar_estoque(produto_id: int, mov: Movimentacao):
     produto = buscar_ou_404(produto_id)
