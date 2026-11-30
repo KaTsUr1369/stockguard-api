@@ -22,6 +22,14 @@ def test_unidade_baixa_saldo_insuficiente():
         processar_baixa(3, 5)
 
 
+# CT-03 | Integração: rota + regra de domínio + armazenamento
+def test_integracao_entrada_e_baixa_atualizam_saldo():
+    prod_id = client.post("/produtos", json={"nome": "Vela Lavanda", "saldo": 5}).json()["id"]
+    client.post(f"/produtos/{prod_id}/entrada", json={"quantidade": 10})
+    client.post(f"/produtos/{prod_id}/baixa", json={"quantidade": 3})
+    assert client.get(f"/produtos/{prod_id}").json()["saldo"] == 12
+
+
 # CT-04 | Sistema / validação (caixa preta)
 def test_validacao_bloqueia_saldo_negativo_na_api():
     prod_id = client.post("/produtos", json={"nome": "Mouse Gamer", "saldo": 2}).json()["id"]
