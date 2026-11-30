@@ -1,0 +1,24 @@
+name: CI - Qualidade e Testes
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+      - name: Analise estatica (flake8)
+        run: flake8 . --max-line-length=100
+      - name: Complexidade ciclomatica (radon)
+        run: radon cc app.py -a -s
+      - name: Testes e cobertura (pytest + pytest-cov)
+        run: pytest -v --cov=app --cov-report=term-missing --cov-fail-under=85
